@@ -1,6 +1,6 @@
 <script>
-  import Sidebar from '$lib/components/Sidebar.svelte';
-  import sections from '$lib/generated/nav.json';
+  import Sidebar from '#lib/components/Sidebar.svelte';
+  import sections from '#lib/generated/nav.json';
 
   let { children } = $props();
 </script>

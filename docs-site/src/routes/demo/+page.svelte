@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
-  import { installBcUrGlobals } from '$lib/bc-ur-shim.js';
-  import { GITHUB_URL } from '$lib/site.js';
+  import { installBcUrGlobals } from '#lib/bc-ur-shim.js';
+  import { GITHUB_URL } from '#lib/site.js';
 
   // Sender controls
   let payload = $state(

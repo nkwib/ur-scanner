@@ -1,18 +1,20 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 </script>
 
-<svelte:head>
-  <title>{$page.status} · ur-scanner</title>
-</svelte:head>
+<svelte:head><title>{page.status} · ur-scanner</title></svelte:head>
 
 <section class="err">
-  <div class="code">{$page.status}</div>
-  <h1>{$page.status === 404 ? 'Lost the signal' : 'Something went wrong'}</h1>
+  <div class="code">{page.status}</div>
+
+  <h1>
+    {page.status === 404 ? 'Lost the signal' : 'Something went wrong'}
+  </h1>
+
   <p>
-    {$page.status === 404
+    {page.status === 404
       ? "That page could not be decoded. The frame you were looking for isn't in the stream."
-      : ($page.error?.message ?? 'An unexpected error occurred.')}
+      : page.error?.message ?? 'An unexpected error occurred.'}
   </p>
   <div class="actions">
     <a class="btn primary" href="/">Back home</a>

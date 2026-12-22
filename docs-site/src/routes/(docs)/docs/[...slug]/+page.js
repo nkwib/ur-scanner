@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import docs from '$lib/generated/docs.json';
+import docs from '#lib/generated/docs.json';
 
 export const prerender = true;
 

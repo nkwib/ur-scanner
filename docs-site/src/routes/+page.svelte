@@ -1,5 +1,5 @@
 <script>
-  import { GITHUB_URL } from '$lib/site.js';
+  import { GITHUB_URL } from '#lib/site.js';
 </script>
 
 <svelte:head>

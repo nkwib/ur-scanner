@@ -1,6 +1,6 @@
 <script>
   import { onMount, tick } from 'svelte';
-  import { renderMermaid, watchThemeChanges } from '$lib/mermaid.js';
+  import { renderMermaid, watchThemeChanges } from '#lib/mermaid.js';
 
   let { data } = $props();
   let doc = $derived(data.doc);
