@@ -198,13 +198,13 @@ img {
 }
 
 /* Mermaid diagrams: centered, no border, sit on the page background. */
-.doc-content .mermaid {
+.doc-content pre.mermaid {
   margin: var(--sp-5) 0;
   text-align: center;
   overflow-x: auto;
 }
 
-.doc-content .mermaid:not([data-processed]) {
+.doc-content pre.mermaid:not([data-processed]) {
   color: var(--c-text-subtle);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
