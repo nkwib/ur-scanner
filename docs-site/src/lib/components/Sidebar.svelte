@@ -1,5 +1,5 @@
 <script>
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
 
   /** @type {{ sections: { label: string, items: { href: string, label: string }[] }[] }} */
   let { sections } = $props();
@@ -7,28 +7,48 @@
   let open = $state(false);
 
   // Close the drawer whenever the route changes.
-  let path = $derived($page.url.pathname);
+  let path = $derived(page.url.pathname);
   $effect(() => {
     path;
     open = false;
   });
 
   function isActive(href) {
-    const pathname = $page.url.pathname;
+    const pathname = page.url.pathname;
     const [base] = href.split('#');
     return pathname === base;
   }
 </script>
 
-<button class="drawer-toggle" type="button" aria-expanded={open} onclick={() => (open = !open)}>
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+<button
+  class="drawer-toggle"
+  type="button"
+  aria-expanded={open}
+  onclick={() => open = !open}
+>
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M4 7h16M4 12h16M4 17h16"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    ></path>
   </svg>
   Documentation
 </button>
 
 {#if open}
-  <button class="scrim" aria-label="Close navigation" onclick={() => (open = false)}></button>
+  <button
+    class="scrim"
+    aria-label="Close navigation"
+    onclick={() => open = false}
+  ></button>
 {/if}
 
 <aside class="sidebar" class:open aria-label="Section navigation">
