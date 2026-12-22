@@ -89,7 +89,7 @@
 		"jsqr": "^1.4.0",
 		"qrcode": "^1.5.4",
 		"tsup": "^9.0.0",
-		"typescript": "^5.7.2",
+		"typescript": "^6.0.3",
 		"vitest": "^5.1.2"
 	}
 }
