@@ -20,7 +20,7 @@ function currentTheme() {
 /** Render (or re-render, theme-aware) every mermaid block under `root`. */
 export async function renderMermaid(root) {
   const scope = root ?? document;
-  const nodes = Array.from(scope.querySelectorAll('pre.mermaid, .mermaid'));
+  const nodes = Array.from(scope.querySelectorAll('pre.mermaid'));
   if (nodes.length === 0) return;
 
   const mermaid = await loadMermaid();
