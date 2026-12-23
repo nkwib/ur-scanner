@@ -44,12 +44,17 @@ export interface DecodedUR {
 	/**
 	 * Convenience: the CBOR-decoded value. For `ur:bytes` this is your raw payload
 	 * bytes; for a registry type it is the decoded structure. Throws if the CBOR
-	 * body cannot be decoded. Lazy, so undecodable bodies never break completion.
+	 * body cannot be decoded, with code `DECODE_FAILED` if it declares more than
+	 * it holds. Lazy, so undecodable bodies never break completion.
 	 */
 	decodeCbor(): unknown;
 }
 
-/** Why a frame was skipped instead of accepted. Emitted via the `ignore` event. */
+/**
+ * Why a frame was skipped instead of accepted. Emitted via the `ignore` event.
+ * `malformed` includes a part that declares more than it holds, or more than
+ * 10,000 fragments.
+ */
 export interface IgnoredFrame {
 	reason: 'not-a-ur' | 'mixed-type' | 'malformed' | 'duplicate';
 	/** The offending raw text (truncated for logging). */

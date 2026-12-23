@@ -17,6 +17,7 @@
  * ```
  */
 import { URDecoder } from '@ngraveio/bc-ur';
+import { lengthsFit } from './cbor.js';
 import { Emitter } from './emitter.js';
 import { URScannerError } from './errors.js';
 import type { DecodedUR, IgnoredFrame, Progress, URReceiverEvents, URReceiverOptions } from './types.js';
@@ -25,6 +26,24 @@ import type { DecodedUR, IgnoredFrame, Progress, URReceiverEvents, URReceiverOpt
 function multipartTotal(text: string): number | null {
 	const m = /^ur:[^/]+\/(\d+)-(\d+)\//i.exec(text);
 	return m ? Number(m[2]) : null;
+}
+
+/** Far more fragments than an animated code has. bc-ur's work per part grows with this number. */
+const MAX_FRAGMENTS = 10_000;
+
+/**
+ * Throw for a part that must not reach bc-ur: a damaged one, because bc-ur locks
+ * the type before it verifies the checksum, and a multipart one that declares
+ * more than it holds. `path` is what follows the type: `[sequence, body]`, or
+ * `[body]` for a single-part UR, whose CBOR bc-ur does not read here.
+ */
+function assertSafe(raw: string, path: string[]): void {
+	const { cbor } = URDecoder.decode(`ur:bytes/${path[path.length - 1]}`);
+	if (path.length === 1) return;
+	const total = multipartTotal(raw);
+	if (total === null || total > MAX_FRAGMENTS || !lengthsFit(cbor)) {
+		throw new Error('The part declares more than it holds.');
+	}
 }
 
 export class URReceiver extends Emitter<URReceiverEvents> {
@@ -75,8 +94,9 @@ export class URReceiver extends Emitter<URReceiverEvents> {
 		this.framesSeen++;
 
 		let partType: string;
+		let path: string[];
 		try {
-			[partType] = URDecoder.parse(raw);
+			[partType, path] = URDecoder.parse(raw);
 		} catch {
 			this.ignore({ reason: 'not-a-ur', text: raw });
 			return this.snapshot();
@@ -119,6 +139,7 @@ export class URReceiver extends Emitter<URReceiverEvents> {
 			accepted = true;
 		} else {
 			try {
+				assertSafe(raw, path);
 				accepted = this.decoder.receivePart(raw);
 			} catch (err) {
 				this.ignore({ reason: 'malformed', text: raw, seenType: partType });
@@ -185,7 +206,10 @@ export class URReceiver extends Emitter<URReceiverEvents> {
 			type: ur.type,
 			cbor: new Uint8Array(ur.cbor),
 			wasSinglePart: !this.multipart,
-			decodeCbor: () => ur.decodeCBOR()
+			decodeCbor: () => {
+				if (!lengthsFit(ur.cbor)) throw new URScannerError('DECODE_FAILED', 'The UR body is not valid CBOR.');
+				return ur.decodeCBOR();
+			}
 		};
 	}
 

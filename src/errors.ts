@@ -24,7 +24,10 @@ export type URScannerErrorCode =
 	| 'MIXED_UR_TYPES'
 	/** No new part arrived within `stallTimeoutMs` while still incomplete. */
 	| 'DECODE_STALL'
-	/** The fountain decoder reported an unrecoverable error for the stream. */
+	/**
+	 * The fountain decoder reported an unrecoverable error for the stream, or
+	 * `decodeCbor()` got a payload that declares more than it holds.
+	 */
 	| 'DECODE_FAILED';
 
 /** The single error type thrown/emitted by every layer of the library. */

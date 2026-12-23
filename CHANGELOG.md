@@ -4,6 +4,14 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Security
+
+- One crafted QR code could freeze or crash the page: `@ngraveio/bc-ur` acts on the counts a part declares before it checks them (see ngraveio/bc-ur#67). `URReceiver` now ignores a part that declares more than it holds, or more than 10,000 fragments, as `malformed`. `decodeCbor()` throws `DECODE_FAILED` for a payload with the same problem.
+
+### Fixed
+
+- A damaged first frame no longer locks the UR type. Before, a scan of another type after it was ignored as duplicates until `reset()`.
+
 ## [0.2.0] - 2026-09-20
 
 ### Changed
