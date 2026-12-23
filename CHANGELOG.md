@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-23
+
 ### Security
 
 - One crafted QR code could freeze or crash the page: `@ngraveio/bc-ur` acts on the counts a part declares before it checks them (see ngraveio/bc-ur#67). `URReceiver` now ignores a part that declares more than it holds, or more than 10,000 fragments, as `malformed`. `decodeCbor()` throws `DECODE_FAILED` for a payload with the same problem.
@@ -45,6 +47,7 @@ Initial release: a framework-agnostic browser receiver for animated BC-UR QR cod
 - Two-device / one-device demo, fixture-driven vitest suite (including out-of-order and 40%-loss decode), and a Playwright smoke test of the demo.
 - Documentation: tutorial, fountain-code explainer, architecture, reference, physical tuning field notes, testing-without-a-camera guide, framework and camera and file-input how-tos, wallet-payloads guide, and a community compatibility matrix.
 
-[Unreleased]: https://github.com/nkwib/ur-scanner/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/nkwib/ur-scanner/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/nkwib/ur-scanner/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/nkwib/ur-scanner/compare/v0.1.0...v0.2.0
 [0.1.0]: https://www.npmjs.com/package/@nkwib/ur-scanner/v/0.1.0
