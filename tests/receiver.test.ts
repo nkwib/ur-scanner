@@ -96,6 +96,13 @@ describe('URReceiver decode core', () => {
 		expect(rx.type).toBe('bytes');
 	});
 
+	it('does not lock the type on a damaged part', () => {
+		const rx = new URReceiver();
+		expect(rx.addPart(foreign.parts[0]!.slice(0, -2)).type).toBeNull();
+		for (const part of multi.parts) if (rx.addPart(part).complete) break;
+		expect(rx.isComplete).toBe(true);
+	});
+
 	it('enforces expectedType and rejects a mismatch', () => {
 		const rx = new URReceiver({ expectedType: 'crypto-hdkey' });
 		const errors: string[] = [];

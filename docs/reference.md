@@ -58,7 +58,7 @@ interface DecodedUR {
   type: string;                 // e.g. 'bytes', 'crypto-hdkey'
   cbor: Uint8Array;             // the raw UR body (CBOR), always present
   wasSinglePart: boolean;       // true => a static QR would have done; not an error
-  decodeCbor(): unknown;        // CBOR-decoded value; for ur:bytes this is your payload bytes
+  decodeCbor(): unknown;        // CBOR-decoded value; for ur:bytes this is your payload bytes. Throws on a bad payload
 }
 ```
 
@@ -71,6 +71,8 @@ interface IgnoredFrame {
   seenType?: string;            // when reason is 'mixed-type'
 }
 ```
+
+`malformed` means the part is damaged, declares more data than it holds, or declares more than 10,000 fragments. Such a part never reaches the decoder, and it does not lock the UR type.
 
 ## Frame sources
 
@@ -149,7 +151,7 @@ Every failure is a `URScannerError` with a stable `code`. Branch on `code`, neve
 | `UNEXPECTED_TYPE` | core | first part's type != `expectedType` | yes (rejects) | "That is not the code we expected." |
 | `MIXED_UR_TYPES` | core | a foreign UR type appears mid-scan | no (warns, keeps going) | usually silent; keep scanning the right code |
 | `DECODE_STALL` | core | no new part within `stallTimeoutMs` | no (informational) | "Not receiving frames. Move closer / clean the lens." |
-| `DECODE_FAILED` | core | decoder reports an unrecoverable stream error | yes | "That code stream could not be decoded." |
+| `DECODE_FAILED` | core | decoder reports an unrecoverable stream error, or `decodeCbor()` throws it because the payload declares more than it holds | yes | "That code stream could not be decoded." |
 
 Two related non-errors, documented here because people look for them:
 
